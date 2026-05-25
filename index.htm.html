@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laboratorio de Mezclas con Antonio y Sara</title>
+    <style>
+        :root {
+            --primary: #22c55e; 
+            --secondary: #ffde17; 
+            --tertiary: #3b82f6; 
+            --accent: #ff007f; 
+            --background: #0f172a; 
+            --card-bg: #ffffff;
+            --text: #1e293b; 
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0f172a, #1e1b4b, #2e1065);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: var(--text);
+            padding-bottom: 80px;
+            min-height: 100vh;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .star-counter {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #ffe000, #799f0c);
+            border: 4px solid #ffffff;
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: white;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            animation: bounce 2s ease infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+       header {
+    /* FONTO: Verde menta pastel suave */
+    background: #ccfbf1; 
+    color: #1e1b4b;
+    text-align: center;
+    padding: 3rem 1rem;
+    border-bottom: 8px solid #ffffff;
+    border-radius: 0 0 50px 50px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+/* TÍTULO PRINCIPAL: Color Azul Marino con delineado blanco de alta visibilidad */
+header h1 { 
+    font-size: 3.2rem; 
+    margin-bottom: 0.5rem; 
+    color: #1e1b4b; /* Azul marino profundo */
+    text-shadow: 
+        -3px -3px 0 #fff,  
+         3px -3px 0 #fff,
+        -3px  3px 0 #fff,
+         3px  3px 0 #fff,
+         4px  4px 0px rgba(30, 27, 75, 0.15);
+}
+
+header p { 
+    font-size: 1.4rem; 
+    font-weight: bold; 
+    color: #334155; /* Gris oscuro para el subtítulo para que no compita con el principal */
+}
+        header p { font-size: 1.4rem; font-weight: bold; color: #0f172a; }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            overflow-x: auto;
+            padding: 0.75rem;
+            border-bottom: 2px solid rgba(255,255,255,0.1);
+        }
+
+        nav button {
+            background: #ffffff;
+            border: 4px solid #1e293b;
+            padding: 0.8rem 1.4rem;
+            margin: 0 0.4rem;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: var(--text);
+            cursor: pointer;
+            border-radius: 25px;
+            box-shadow: 0 4px 0px #1e293b;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        nav button:hover, nav button.active {
+            background: var(--secondary);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 0px #1e293b;
+        }
+
+        nav button:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0px #1e293b;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        .section {
+            display: none;
+            background: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 40px;
+            border: 6px solid #1e293b;
+            box-shadow: 0 15px 0px #1e293b;
+            animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .section.active { display: block; }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        h2 {
+            color: #2e1065;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-size: 2.2rem;
+            text-shadow: 2px 2px 0px #ffde17;
+        }
+
+        .story-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .story-card {
+            background: #f8fafc;
+            border: 4px solid #1e293b;
+            padding: 1.5rem;
+            border-radius: 25px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-shadow: 0 8px 0px #1e293b;
+        }
+
+        /* --- MÓDULO GLOSARIO --- */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        .card {
+            background: #fff;
+            border: 4px solid #1e293b;
+            border-radius: 25px;
+            padding: 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            box-shadow: 0 8px 0px #1e293b;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .card:hover { transform: translateY(-4px); box-shadow: 0 12px 0px #1e293b; }
+        .card.materia { background: #e0f2fe; }
+        .card.mezcla { background: #fef9c3; }
+        .card.homo { background: #f3e8ff; }
+        .card.hete { background: #fce7f3; }
+        
+        .card-details { display: none; margin-top: 1rem; padding-top: 1rem; border-top: 3px dashed #1e293b; font-size: 1rem; }
+        
+        /* --- VIDEOTECA --- */
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 1.5rem;
+        }
+        .video-card {
+            background: #f8fafc;
+            border: 4px solid #1e293b;
+            border-radius: 25px;
+            padding: 1.2rem;
+            box-shadow: 0 8px 0px #1e293b;
+            text-align: center;
+        }
+        .video-card h3 { font-size: 1.3rem; margin-bottom: 0.8rem; color: #1e1b4b; }
+        .video-container {
+            position: relative;
+            padding-bottom: 56.25%; 
+            height: 0;
+            overflow: hidden;
+            border-radius: 15px;
+            border: 3px solid #1e293b;
+            box-shadow: 0 4px 0px #1e293b;
+        }
+        .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+
+        /* --- COMPARTIR Y APORTES --- */
+        .contrib-box {
+            background: #f0fdf4;
+            border: 4px solid #1e293b;
+            border-radius: 25px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+            box-shadow: 0 6px 0px #1e293b;
+        }
+        .muro-aportes {
+            background: #ffffff;
+            border: 3px dashed #1e293b;
+            border-radius: 20px;
+            padding: 1rem;
+            margin-top: 1rem;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        .aporte-item {
+            background: #f1f5f9;
+            padding: 0.6rem 1rem;
+            border-radius: 12px;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+            border-left: 5px solid #22c55e;
+        }
+
+        /* --- TABLA --- */
+        .table-wrapper { overflow-x: auto; margin-top: 1.5rem; border-radius: 25px; border: 4px solid #1e293b; box-shadow: 0 8px 0px #1e293b; }
+        table { width: 100%; border-collapse: collapse; text-align: left; }
+        th { background: #ffde17; padding: 1.2rem; font-size: 1.2rem; border-bottom: 4px solid #1e293b; }
+        td { padding: 1.2rem; border-bottom: 2px solid #e2e8f0; background: #ffffff; font-weight: bold; }
+
+        /* --- COMIDA --- */
+        .food-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+        @media (max-width: 768px) { .food-grid { grid-template-columns: 1fr; } }
+        .food-box { padding: 1.5rem; border-radius: 30px; border: 4px solid #1e293b; box-shadow: 0 8px 0px #1e293b; }
+        .food-item { background: white; padding: 1rem; border-radius: 20px; margin-top: 1rem; display: flex; align-items: center; gap: 1rem; border: 3px solid #1e293b; }
+        .food-pic { font-size: 2.5rem; background: #f1f5f9; width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; border-radius: 15px; border: 2px solid #1e293b; }
+
+        /* --- LABORATORIO VIRTUAL --- */
+        .lab-layout { display: grid; grid-template-columns: 1fr 2fr; gap: 1.5rem; }
+        @media (max-width: 768px) { .lab-layout { grid-template-columns: 1fr; } }
+        .lab-menu { display: flex; flex-direction: column; gap: 0.75rem; }
+        .btn-lab { background: #ffffff; border: 4px solid #1e293b; padding: 1rem; border-radius: 20px; font-size: 1.1rem; font-weight: bold; cursor: pointer; text-align: left; box-shadow: 0 5px 0px #1e293b; transition: all 0.2s; }
+        .btn-lab:hover, .btn-lab.active { background: #ccfbf1; transform: translateY(-2px); box-shadow: 0 7px 0px #1e293b; }
+        .lab-screen { background: #f8fafc; border: 4px dashed #1e293b; border-radius: 30px; padding: 2rem; text-align: center; min-height: 350px; display: flex; flex-direction: column; justify-content: center; }
+        .beaker-visual { width: 140px; height: 160px; border: 6px solid #1e293b; border-top: none; border-radius: 0 0 30px 30px; margin: 1.5rem auto; position: relative; overflow: hidden; background: #fff; box-shadow: 0 8px 0px rgba(0,0,0,0.1); }
+        .liquid-layer { width: 100%; position: absolute; bottom: 0; left: 0; transition: all 0.5s ease; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 0.9rem; text-shadow: 1px 1px 2px black; }
+        .lab-btn-action { border: 3px solid #1e293b; padding: 0.6rem; font-weight: bold; border-radius: 12px; cursor: pointer; box-shadow: 0 4px 0px #1e293b; transition: all 0.1s; color: white; }
+        .lab-btn-action:active { transform: translateY(2px); box-shadow: 0 2px 0px #1e293b; }
+
+        /* --- QUIZ --- */
+        .quiz-card { background: #f8fafc; border: 4px solid #1e293b; padding: 1.5rem; border-radius: 25px; margin-bottom: 1.5rem; box-shadow: 0 8px 0px #1e293b; }
+        .quiz-option { display: block; width: 100%; background: white; border: 3px solid #1e293b; padding: 1rem; margin: 0.6rem 0; border-radius: 20px; font-size: 1.1rem; font-weight: bold; cursor: pointer; text-align: left; box-shadow: 0 4px 0px #1e293b; transition: all 0.1s; }
+        .quiz-option:hover { background: #fffbeb; transform: translateY(-2px); box-shadow: 0 6px 0px #1e293b; }
+        .quiz-option:active { transform: translateY(2px); box-shadow: 0 2px 0px #1e293b; }
+
+        /* --- ENTRETENIMIENTO EXTERNO --- */
+        .external-games { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
+        .game-card { background: white; border: 4px solid #1e293b; border-radius: 30px; padding: 1.5rem; text-align: center; box-shadow: 0 8px 0px #1e293b; display: flex; flex-direction: column; justify-content: space-between; }
+        .btn-game { display: inline-block; color: white; padding: 0.9rem 1.5rem; border-radius: 50px; text-decoration: none; font-weight: bold; margin-top: 1rem; border: 3px solid #1e293b; box-shadow: 0 5px 0px #1e293b; transition: all 0.2s; }
+        .btn-game:hover { transform: translateY(-3px); box-shadow: 0 8px 0px #1e293b; }
+
+        /* --- FEEDBACK --- */
+        .feedback { margin-top: 1rem; padding: 1rem; border-radius: 20px; font-weight: bold; display: none; text-align: center; border: 3px solid #1e293b; box-shadow: 0 4px 0px #1e293b; }
+        .feedback.success { background: #bbf7d0; color: #166534; display: block; }
+        .feedback.error { background: #fecaca; color: #991b1b; display: block; }
+    </style>
+</head>
+<body>
+
+    <!-- Contador de Estrellas Global -->
+    <div class="star-counter">
+        <span>⭐</span> <span id="starCount">0</span> Estrellas
+    </div>
+
+    <header>
+        <h1>🧪 ¡Exploradores de Mezclas! ✨</h1>
+        <p>Aprende Ciencia Divertida en 4° de Primaria con Antonio y Sara</p>
+    </header>
+
+    <nav>
+        <button class="active" onclick="switchSection('inicio')">👋 ¡Hola Antonio y Sara!</button>
+        <button onclick="switchSection('glosario')">🧠 Super Glosario</button>
+        <button onclick="switchSection('videos')">🎬 Videoteca Científica</button>
+        <button onclick="switchSection('mision')">📸 Misión Fotográfica</button>
+        <button onclick="switchSection('galeria')">🍕 Aprende con Comida</button>
+        <button onclick="switchSection('laboratorio')">🔬 Lab de Experiencias</button>
+        <button onclick="switchSection('quiz')">📝 Súper Quiz y Juegos</button>
+    </nav>
+
+    <div class="container">
+
+        <!-- SECCIÓN 1: INICIO -->
+        <section id="inicio" class="section active">
+            <h2>🕵️‍♂️ ¡Misión en la Cocina!</h2>
+            <p style="font-size: 1.15rem; margin-bottom: 1.5rem; line-height: 1.6; color: #374151; text-align: center; font-weight: bold;">
+                ¡Imagínate que estás en la cocina con nuestros amigos! Cierra los ojos y visualiza lo que pasa en sus recipientes:
+            </p>
+
+            <div class="story-grid">
+                <div class="story-card" style="background: #e0f2fe;">
+                    <span style="font-size: 3.5rem; margin-bottom: 0.5rem;">🥣</span>
+                    <h3>👦 El experimento de Antonio</h3>
+                    <p style="margin-top:0.5rem; font-weight: bold; color:#4b5563; line-height: 1.5;">
+                        Antonio juntó en un tazón un puñado de <strong>arroz crudo y un puñado de lentejas secas</strong>. Al sacudir el plato, ambos se unieron, ¡pero él todavía puede ver y contar claramente cada grano por separado!
+                    </p>
+                </div>
+                
+                <div class="story-card" style="background:#fce7f3;">
+                    <span style="font-size: 3.5rem; margin-bottom: 0.5rem;">🥛</span>
+                    <h3>👧 El experimento de Sara</h3>
+                    <p style="margin-top:0.5rem; font-weight: bold; color:#4b5563; line-height: 1.5;">
+                        Sara vertió en un vaso un poco de <strong>agua limpia y un chorrito de alcohol transparente</strong>. Lo revolvió muy bien. Al final, los líquidos se unieron tanto que el contenido se ve completamente igual de arriba a abajo.
+                    </p>
+                </div>
+            </div>
+
+            <div style="background: #f3e8ff; border: 4px dashed #1e293b; padding: 1.5rem; border-radius: 25px; box-shadow: 0 6px 0px #1e293b;">
+                <h3 style="color:#6d28d9; margin-bottom:0.5rem;">✍️ ¡Tu turno de ser Científico!</h3>
+                <p style="font-weight: bold; margin-bottom: 1rem; color:#4b5563;">
+                    Piensa como un detective: ¿Qué crees que pasa con los ingredientes de Antonio y los de Sara al juntarse? ¿Por qué uno se ve separado y el otro no? ¡Escríbelo aquí abajo! 👇
+                </p>
+                <textarea id="introText" rows="3" style="width:100%; border-radius:15px; border:3px solid #1e293b; padding:1rem; font-size:1.1rem; box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);" placeholder="Escribe aquí tus maravillosas observaciones de la mezcla..."></textarea>
+                <button onclick="saveObs()" style="background:#a78bfa; color:#1e293b; border:3px solid #1e293b; padding:0.8rem 1.5rem; font-size:1.1rem; border-radius:15px; cursor:pointer; font-weight:bold; margin-top:1rem; width:100%; box-shadow: 0 4px 0px #1e293b;">💾 Registrar en mi Bitácora (+2 ⭐)</button>
+                <div id="intro-feedback" class="feedback"></div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 2: GLOSARIO -->
+        <section id="glosario" class="section">
+            <h2>Tarjetas del Súper Glosario</h2>
+            <p style="text-align:center; font-weight:bold; color:#6b7280; margin-bottom:2rem;">¡Haz clic en cada tarjeta para abrir su caja secreta y leer su significado!</p>
+            
+            <div class="cards-grid">
+                <div class="card materia" onclick="toggleCard(this)">
+                    <h3>🌌 Materia</h3>
+                    <div class="card-details">
+                        <p>¡Es todo lo que nos rodea! Tiene peso, masa y ocupa un lugar en el espacio. ¡Todo el universo conocido está hecho de materia!</p>
+                    </div>
+                </div>
+
+                <div class="card mezcla" onclick="toggleCard(this)">
+                    <h3>🥣 Mezcla</h3>
+                    <div class="card-details">
+                        <p>Es cuando unimos dos o más ingredientes o sustancias, ¡pero ojo!, ninguno pierde sus propiedades de origen al juntarse.</p>
+                    </div>
+                </div>
+
+                <div class="card homo" onclick="toggleCard(this)">
+                    <h3>🥛 Mezclas Homogéneas</h3>
+                    <div class="card-details">
+                        <p>¡Mezclas espía! Sus partes se integran tanto que <strong>NO se ven a simple vista</strong>. Tienen una sola fase visible uniforme.</p>
+                    </div>
+                </div>
+
+                <div class="card hete" onclick="toggleCard(this)">
+                    <h3>🥗 Mezclas Heterogéneas</h3>
+                    <div class="card-details">
+                        <p>¡Mezclas rebeldes! Sus componentes <strong>SÍ se ven a simple vista</strong> y tienen dos o más fases que puedes contar por separado.</p>
+                    </div>
+                </div>
+            </div>
+
+            <h2>¿Cómo se diferencian?</h2>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Clase de Mezcla</th>
+                            <th>¿Se ven las sustancias?</th>
+                            <th>¿Cuántas fases tiene?</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="color:#7c3aed;">Homogénea</td>
+                            <td>❌ No, se ve todo igualito.</td>
+                            <td>Tiene 1 sola fase uniforme.</td>
+                        </tr>
+                        <tr>
+                            <td style="color:#db2777;">Heterogénea</td>
+                            <td>✅ Sí, puedes ver cuáles son.</td>
+                            <td>Tiene 2 o más fases diferentes.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 3: VIDEOTECA CIENTÍFICA -->
+        <section id="videos" class="section">
+            <h2>🎬 Videoteca Científica</h2>
+            <div style="background: linear-gradient(135deg, #22c55e, #3b82f6); color: white; padding: 1.5rem; border-radius: 25px; border: 4px solid #1e293b; box-shadow: 0 6px 0px #1e293b; margin-bottom: 2rem; text-align: center;">
+                <h3 style="text-shadow: 2px 2px 0px #1e1b4b; margin-bottom: 0.5rem;">🎬 ¡Llamado a los Pequeños Científicos! 🕵️‍♂️</h3>
+                <p style="font-size: 1.1rem; font-weight: bold; line-height: 1.4;">
+                    ¡Te invitamos a explorar el contenido de cada video para expandir tu mente, descubrir datos asombrosos y volverte un verdadero experto en la materia! Observa con atención los experimentos en pantalla. ¡A darle play a la ciencia! 🚀⚡
+                </p>
+            </div>
+
+            <div class="video-grid">
+                <div class="video-card">
+                    <h3>🌌 ¿Qué es la Materia?</h3>
+                    <div class="video-container">
+                        <iframe src="https://www.youtube.com/embed/L3fmJrr72fk" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <h3>🥣 ¿Qué son las Mezclas?</h3>
+                    <div class="video-container">
+                        <iframe src="https://www.youtube.com/embed/2FPaXer7AN0" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                    </div>
+                </div>
+
+                <div class="video-card">
+                    <h3>🧪 Mezclas Homogéneas y Heterogéneas</h3>
+                    <div class="video-container">
+                        <iframe src="https://www.youtube.com/embed/-zPgr7kIeTY" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 4: MISIÓN FOTOGRÁFICA Y APORTES -->
+        <section id="mision" class="section">
+            <h2>📸 Misión Fotográfica: Científicos en Acción</h2>
+            <p style="text-align:center; font-weight:bold; color:#4b5563; margin-bottom:1.5rem;">¡La ciencia se esconde en cada rincón de tu colegio! Abre bien los ojos.</p>
+
+            <!-- Actividad de Fotos -->
+           <!-- Actividad de Fotos -->
+<div style="background: #eff6ff; border: 4px solid #1e293b; padding: 1.5rem; border-radius: 30px; box-shadow: 0 8px 0px #1e293b; margin-bottom: 2rem;">
+    <h3 style="color:#2563eb; margin-bottom:0.5rem;">🏫 Reto en el Colegio: El Álbum Digital</h3>
+    <p style="font-size: 1.05rem; line-height: 1.5; color:#374151; font-weight: bold; margin-bottom: 1rem;">
+        Junto a tus compañeros, recorre los pasillos, la tienda, las mesas de almuerzo o el patio de juegos. Identifica una mezcla homogénea o una heterogénea, ¡tómale una súper fotografía! y súbela a nuestro espacio digital.
+    </p>
+    <!-- ENLACE ACTUALIZADO AQUÍ -->
+    <a href="https://docs.google.com/document/d/1loCLrNj6nDnZO-LjsHYwUZIXiThkus8c2PrSNGcqfks/edit?tab=t.0" target="_blank" class="btn-game" style="background:#3b82f6; display: block; text-align: center; font-size: 1.2rem; padding: 1rem; border-color: #1e293b; box-shadow: 0 5px 0px #1e293b;">
+        📁 Subir mi Foto al Documento Compartido de Clase (+3 ⭐)
+    </a>
+</div>
+
+            <!-- Espacio para Aportes Manuales -->
+            <div class="contrib-box">
+                <h3 style="color:#166534; margin-bottom:0.3rem;">🧠 El Gran Muro de Ideas Científicas</h3>
+                <p style="font-size:0.95rem; font-weight:bold; color:#3f6212;">
+                    ¿Qué otra mezcla homogénea o heterogénea recuerdas haber visto en tu casa, en la calle o en la televisión? ¡Escríbela aquí para que todos la reconozcan!
+                </p>
+                
+                <div style="display: flex; gap: 0.5rem; margin-top: 1rem; flex-wrap: wrap;">
+                    <input id="inputMezcla" type="text" style="flex: 2; padding: 0.8rem; border-radius: 15px; border: 3px solid #1e293b; font-size: 1rem; min-width: 200px;" placeholder="Ej: Gelatina, Ensalada de tomate, Pintura...">
+                    <select id="selectTipo" style="flex: 1; padding: 0.8rem; border-radius: 15px; border: 3px solid #1e293b; font-size: 1rem; font-weight: bold; background: white; min-width: 150px;">
+                        <option value="Homogénea">💧 Es Homogénea</option>
+                        <option value="Heterogénea">🥗 Es Heterogénea</option>
+                    </select>
+                </div>
+                <button onclick="addAporte()" style="width: 100%; margin-top: 0.8rem; background: #22c55e; border: 3px solid #1e293b; padding: 0.8rem; border-radius: 15px; color: white; font-weight: bold; font-size: 1.1rem; cursor: pointer; box-shadow: 0 4px 0px #1e293b;">
+                    📢 Publicar Aporte en la Bitácora (+2 ⭐)
+                </button>
+                <div id="mision-feedback" class="feedback"></div>
+
+                <h4 style="margin-top: 1.5rem; color: #1e293b;">👀 Ideas de nuestros investigadores:</h4>
+                <div class="muro-aportes" id="muroAportes">
+                    <div class="aporte-item"><strong>Sara</strong> descubrió: 🧼 Jabón líquido para manos (Mezcla Homogénea).</div>
+                    <div class="aporte-item"><strong>Antonio</strong> descubrió: 🍧 Sorbete con gomitas flotando (Mezcla Heterogénea).</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 5: GALERÍA -->
+        <section id="galeria" class="section">
+            <h2>🍕 ¡Aprender con Comida Deliciosa! 🍓</h2>
+            <p style="text-align:center; font-weight:bold; color:#6b7280; margin-bottom:2rem;">La ciencia no solo está en los libros, ¡también está en el desayuno y el almuerzo!</p>
+
+            <div class="food-grid">
+                <div class="food-box" style="background:#e0f2fe; border-color:#3b82f6;">
+                    <h3 style="color:#1d4ed8; text-align:center; margin-bottom: 0.5rem;">🥤 Ejemplos Homogéneos (1 Fase)</h3>
+                    <div class="food-item">
+                        <div class="food-pic">🍫</div>
+                        <div>
+                            <strong>Chocolisto:</strong>
+                            <p style="font-size:0.9rem; color:#4b5563; margin-top:0.2rem;">Al mezclar el chocolate en polvo con la leche, todo se vuelve un líquido marrón uniforme.</p>
+                        </div>
+                    </div>
+                    <div class="food-item">
+                        <div class="food-pic">🍋</div>
+                        <div>
+                            <strong>Limonada fresca:</strong>
+                            <p style="font-size:0.9rem; color:#4b5563; margin-top:0.2rem;">El agua, el azúcar y el jugo de limón filtrado se unen tanto que no distingues el azúcar.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="food-box" style="background:#fce7f3; border-color:#ec4899;">
+                    <h3 style="color:#be185d; text-align:center; margin-bottom: 0.5rem;">🥗 Ejemplos Heterogéneos (+ Fases)</h3>
+                    <div class="food-item">
+                        <div class="food-pic">🍕</div>
+                        <div>
+                            <strong>Pizza Especial (3 Fases):</strong>
+                            <p style="font-size:0.9rem; color:#4b5563; margin-top:0.2rem;">Puedes ver perfectamente cada elemento: 1) Masa/Pasta, 2) Queso derretido y 3) Rodajas de salchicha.</p>
+                        </div>
+                    </div>
+                    <div class="food-item">
+                        <div class="food-pic">🥝</div>
+                        <div>
+                            <strong>Ensalada de Frutas (4 Fases):</strong>
+                            <p style="font-size:0.9rem; color:#4b5563; margin-top:0.2rem;">Los deliciosos trozos mantienen su color: 1) Verde kiwi, 2) Rojo fresa, 3) Piña amarilla y 4) Banano.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 6: LABORATORIO VIRTUAL -->
+        <section id="laboratorio" class="section">
+            <h2>🔬 Laboratorio Virtual de Experiencias</h2>
+            <p style="text-align:center; font-weight:bold; color:#6b7280; margin-bottom:1.5rem;">Selecciona una de las 4 experiencias guiadas para mezclar los materiales en tiempo real:</p>
+
+            <div class="lab-layout">
+                <div class="lab-menu">
+                    <button class="btn-lab active" onclick="loadExperiment(1, this)">🥣 1. Arroz + Lentejas</button>
+                    <button class="btn-lab" onclick="loadExperiment(2, this)">🛢️ 2. Agua + Aceite</button>
+                    <button class="btn-lab" onclick="loadExperiment(3, this)">☕ 3. Café + Agua (Colador)</button>
+                    <button class="btn-lab" onclick="loadExperiment(4, this)">🧪 4. Agua + Alcohol/Vinagre</button>
+                </div>
+
+                <div class="lab-screen">
+                    <h3 id="labTitle" style="color:#1e293b; margin-bottom:0.5rem;">Experiencia: Arroz y Lentejas</h3>
+                    <p id="labDesc" style="font-size:0.95rem; color:#4b5563; min-height:40px;">Mezclamos granos sólidos en un tazón.</p>
+                    
+                    <div class="beaker-visual">
+                        <div id="layerTop" class="liquid-layer" style="height:50%; background:#d1d5db; bottom:50%;">🌾 Arroz</div>
+                        <div id="layerBottom" class="liquid-layer" style="height:50%; background:#b45309; bottom:0;">🟤 Lentejas</div>
+                    </div>
+
+                    <div style="background:white; border: 3px solid #1e293b; padding: 1rem; border-radius: 20px; box-shadow: 0 4px 0px #1e293b;">
+                        <p style="font-weight:bold; margin-bottom:0.6rem;">¿Qué tipo de mezcla se formó?</p>
+                        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:0.5rem; margin-bottom:0.8rem;">
+                            <button onclick="checkLabType('Homogénea')" class="lab-btn-action" style="background:#a78bfa;">Homogénea</button>
+                            <button onclick="checkLabType('Heterogénea')" class="lab-btn-action" style="background:#f472b6;">Heterogénea</button>
+                        </div>
+                        <p style="font-weight:bold; margin-bottom:0.6rem;">¿Cuántas fases logras contar?</p>
+                        <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:0.5rem;">
+                            <button onclick="checkLabFases(1)" class="lab-btn-action" style="background:#60a5fa;">1 Fase</button>
+                            <button onclick="checkLabFases(2)" class="lab-btn-action" style="background:#60a5fa;">2 Fases</button>
+                            <button onclick="checkLabFases(3)" class="lab-btn-action" style="background:#60a5fa;">3+ Fases</button>
+                        </div>
+                    </div>
+                    <div id="lab-feedback" class="feedback"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 7: QUIZ Y COMPLEMENTOS EXTERNOS -->
+        <section id="quiz" class="section">
+            <h2>📝 Súper Quiz de Evaluación</h2>
+            <p style="text-align:center; font-weight:bold; color:#6b7280; margin-bottom:2rem;">¡Demuestra tus conocimientos científicos basados en la guía de clase!</p>
+
+            <div class="quiz-card" id="q1">
+                <p style="font-size:1.2rem; color:#1e293b; margin-bottom:0.5rem; font-weight: bold;">1. Al analizar el experimento de Sara (Agua + Alcohol), ¿cómo se clasifica este resultado?</p>
+                <button class="quiz-option" onclick="evalQuiz(1, false, this)">A) Una mezcla heterogénea de dos fases líquidas.</button>
+                <button class="quiz-option" onclick="evalQuiz(1, true, this)">B) Una mezcla homogénea de una sola fase uniforme.</button>
+                <button class="quiz-option" onclick="evalQuiz(1, false, this)">C) Una sustancia pura compuesta.</button>
+                <div class="feedback"></div>
+            </div>
+
+            <div class="quiz-card" id="q2">
+                <p style="font-size:1.2rem; color:#1e293b; margin-bottom:0.5rem; font-weight: bold;">2. Si en una mezcla puedes identificar los componentes a simple vista, estás ante una:</p>
+                <button class="quiz-option" onclick="evalQuiz(2, true, this)">A) Mezcla Heterogénea.</button>
+                <button class="quiz-option" onclick="evalQuiz(2, false, this)">B) Mezcla Homogénea.</button>
+                <button class="quiz-option" onclick="evalQuiz(2, false, this)">C) Solución invisible.</button>
+                <div class="feedback"></div>
+            </div>
+
+            <div class="quiz-card" id="q3">
+                <p style="font-size:1.2rem; color:#1e293b; margin-bottom:0.5rem; font-weight: bold;">3. Interpretación de casos: Si un tubo de ensayo muestra una zona inferior de agua y una zona superior de aceite, ¿cuántas fases identificas?</p>
+                <button class="quiz-option" onclick="evalQuiz(3, false, this)">A) 1 Fase uniforme.</button>
+                <button class="quiz-option" onclick="evalQuiz(3, true, this)">B) 2 Fases bien separadas.</button>
+                <button class="quiz-option" onclick="evalQuiz(3, false, this)">C) 3 Fases revueltas.</button>
+                <div class="feedback"></div>
+            </div>
+
+            <div class="quiz-card" id="q4">
+                <p style="font-size:1.2rem; color:#1e293b; margin-bottom:0.5rem; font-weight: bold;">4. 🥣 El plato de sopa: Si te sirven un caldo con fideos, trozos de zanahoria y papas, ¿qué tipo de mezcla es y por qué?</p>
+                <button class="quiz-option" onclick="evalQuiz(4, false, this)">A) Homogénea, porque todo es deliciosa comida unida.</button>
+                <button class="quiz-option" onclick="evalQuiz(4, true, this)">B) Heterogénea, porque puedes ver los fideos y las verduras por separado.</button>
+                <button class="quiz-option" onclick="evalQuiz(4, false, this)">C) Sustancia pura, porque salió directo de una sola olla.</button>
+                <div class="feedback"></div>
+            </div>
+
+            <div class="quiz-card" id="q5">
+                <p style="font-size:1.2rem; color:#1e293b; margin-bottom:0.5rem; font-weight: bold;">5. 🌊 El misterio del mar: El agua de mar contiene mucha sal disuelta, pero cuando la miramos en un vaso se ve completamente transparente y uniforme. ¿Cómo la clasificarías?</p>
+                <button class="quiz-option" onclick="evalQuiz(5, true, this)">A) Como una mezcla homogénea, porque la sal no se ve a simple vista.</button>
+                <button class="quiz-option" onclick="evalQuiz(5, false, this)">B) Como una mezcla heterogénea de tres fases marinas.</button>
+                <button class="quiz-option" onclick="evalQuiz(5, false, this)">C) Como agua que no es materia.</button>
+                <div class="feedback"></div>
+            </div>
+
+            <div class="quiz-card" id="q6">
+                <p style="font-size:1.2rem; color:#1e293b; margin-bottom:0.5rem; font-weight: bold;">6. 💨 ¿El aire es una mezcla? Aunque no lo podamos ver, el aire que respiramos está hecho de varios gases unidos (oxígeno, nitrógeno y vapor de agua). Esto significa que el aire es:</p>
+                <button class="quiz-option" onclick="evalQuiz(6, false, this)">A) Una mezcla heterogénea porque los gases pelean entre sí.</button>
+                <button class="quiz-option" onclick="evalQuiz(6, false, this)">B) Una sustancia sólida compuesta.</button>
+                <button class="quiz-option" onclick="evalQuiz(6, true, this)">C) Una mezcla homogénea, ya que todos los gases forman una sola fase invisible.</button>
+                <div class="feedback"></div>
+            </div>
+
+            <hr style="margin:2rem 0; border:3px dashed #1e293b;">
+
+            <h2>🎮 ¡Zona de Juegos Interactivos y Misiones Especiales!</h2>
+            <p style="text-align:center; font-weight:bold; color:#4b5563;">¡Lleva la diversión al siguiente nivel compitiendo con tus amigos de clase en estas misiones!</p>
+            
+            <div class="external-games">
+                <div class="game-card" style="border-color: #1e293b; background: #e0f7fa;">
+                    <div>
+                        <span style="font-size:3.5rem;">🎯</span>
+                        <h3 style="margin-top:0.5rem; color: #00838f;">Misión Wordwall</h3>
+                        <p style="font-size:0.95rem; color:#4b5563; margin-top:0.3rem;"><strong>Clasificación de Mezclas:</strong> Un gran reto interactivo para agrupar rápidamente elementos homogéneos y heterogéneos.</p>
+                    </div>
+                    <a href="https://wordwall.net/es/resource/78239595/mezclas-heterogeneas-y-homogeneas" target="_blank" class="btn-game" style="background:#00bcff; color: #1e293b;">🚀 Iniciar Wordwall</a>
+                </div>
+
+                <div class="game-card" style="border-color: #1e293b; background: #fff8e1;">
+                    <div>
+                        <span style="font-size:3.5rem;">🧩</span>
+                        <h3 style="margin-top:0.5rem; color: #ff8f00;">Desafío Educaplay</h3>
+                        <p style="font-size:0.95rem; color:#4b5563; margin-top:0.3rem;"><strong>Crucigrama y Relaciones:</strong> Encuentra palabras clave sobre fases, compuestos y la materia en este divertido mapa de conocimiento.</p>
+                    </div>
+                    <a href="https://es.educaplay.com/recursos-educativos/737006-12_mezclas_homogeneas_y_heterogeneas.html" target="_blank" class="btn-game" style="background:#ffde17; color: #1e293b;">✨ Abrir Educaplay</a>
+                </div>
+
+                <div class="game-card" style="border-color: #1e293b; background: #f3e8ff;">
+                    <div>
+                        <span style="font-size:3.5rem;">💜</span>
+                        <h3 style="margin-top:0.5rem; color: #6a1b9a;">Trivia en Vivo Kahoot!</h3>
+                        <p style="font-size:0.95rem; color:#4b5563; margin-top:0.3rem;">Únete al juego de preguntas rápidas usando el pin proyectado en clase por tu profesor para competir en tiempo real.</p>
+                    </div>
+                    <a href="https://kahoot.it" target="_blank" class="btn-game" style="background:#a78bfa; color: #1e293b;">👉 Ir a Kahoot.it</a>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer style="max-width:1000px; margin:2rem auto; padding:0 1rem; text-align:center;">
+        <div style="background: linear-gradient(135deg, #ff007f, #a78bfa); color:white; padding:2rem; border-radius:30px; border: 4px solid #1e293b; box-shadow:0 10px 0px #1e293b;">
+            <p style="font-size:1.5rem; font-style:italic; font-weight:bold;">"Maravillarse es el primer paso para un descubrimiento."</p>
+            <p style="margin-top:0.5rem; font-weight:bold; color:#fffbeb;">— Louis Pasteur</p>
+        </div>
+    </footer>
+
+    <script>
+        let totalStars = 0;
+        let introSaved = false;
+        let answeredQuestions = {};
+        let labTypeAnswered = {};
+        let labFasesAnswered = {};
+
+        function addStars(amount) {
+            totalStars += amount;
+            document.getElementById('starCount').innerText = totalStars;
+            const counter = document.querySelector('.star-counter');
+            counter.style.transform = 'scale(1.2)';
+            setTimeout(() => { counter.style.transform = 'none'; }, 200);
+        }
+
+        function switchSection(id) {
+            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+            document.querySelectorAll('nav button').forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById(id).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+
+        function saveObs() {
+            const val = document.getElementById('introText').value.trim();
+            const f = document.getElementById('intro-feedback');
+            if(val === "") {
+                f.className = "feedback error";
+                f.innerText = "❌ Por favor, escribe lo que crees que pasa antes de guardarlo en tu bitácora.";
+            } else {
+                f.className = "feedback success";
+                if(!introSaved){
+                    f.innerText = "✨ ¡Espectacular! Tus hipótesis científicas han quedado grabadas. ¡Ganaste +2 estrellas! ⭐⭐";
+                    addStars(2);
+                    introSaved = true;
+                } else {
+                    f.innerText = "✨ Tus cambios fueron guardados en la bitácora de investigación.";
+                }
+            }
+        }
+
+        function toggleCard(card) {
+            const details = card.querySelector('.card-details');
+            if(details.style.display === 'block') {
+                details.style.display = 'none';
+                card.style.transform = 'none';
+            } else {
+                details.style.display = 'block';
+                card.style.transform = 'scale(1.02)';
+            }
+        }
+
+        // --- SISTEMA DE APORTES LOCALES ---
+        function addAporte() {
+            const input = document.getElementById('inputMezcla');
+            const tipo = document.getElementById('selectTipo').value;
+            const text = input.value.trim();
+            const f = document.getElementById('mision-feedback');
+
+            if(text === "") {
+                f.className = "feedback error";
+                f.innerText = "❌ Escribe primero el nombre de la mezcla que reconoces.";
+                return;
+            }
+
+            const muro = document.getElementById('muroAportes');
+            const nuevoItem = document.createElement('div');
+            nuevoItem.className = "aporte-item";
+            nuevoItem.innerHTML = `<strong>¡Nuevo Investigador!</strong> aportó: 🧪 ${text} (Mezcla ${tipo}).`;
+            muro.prepend(nuevoItem);
+
+            f.className = "feedback success";
+            f.innerText = `🎉 ¡Excelente aporte científico! Registraste "${text}". ¡Ganaste +2 Estrellas! ⭐⭐`;
+            addStars(2);
+
+            input.value = "";
+        }
+
+        let currentExp = 1;
+        const expConfig = {
+            1: { title: "Experiencia: Arroz y Lentejas", desc: "Mezclamos dos componentes sólidos en seco.", topText: "🌾 Arroz", topColor: "#e5e7eb", bottomText: "🟤 Lentejas", bottomColor: "#b45309", type: "Heterogénea", fases: 2 },
+            2: { title: "Experiencia: Agua y Aceite", desc: "Vertemos ambos líquidos en el mismo tubo de ensayo.", topText: "🟡 Aceite", topColor: "#facc15", bottomText: "💧 Agua", bottomColor: "#60a5fa", type: "Heterogénea", fases: 2 },
+            3: { title: "Experiencia: Café + Agua (Colador)", desc: "El agua pasa por el colador de papel atrapando el grano.", topText: "💨 Vapor", topColor: "rgba(255,255,255,0.6)", bottomText: "☕ Café Filtrado", bottomColor: "#78350f", type: "Homogénea", fases: 1 },
+            4: { title: "Experiencia: Agua y Alcohol/Vinagre", desc: "Juntamos líquidos transparentes y mezclamos bien.", topText: "🧪 Unido por Completo", topColor: "#93c5fd", bottomText: "💧 Agua + Alcohol", bottomColor: "#93c5fd", type: "Homogénea", fases: 1 }
+        };
+
+        function loadExperiment(id, btn) {
+            document.querySelectorAll('.btn-lab').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            
+            currentExp = id;
+            const config = expConfig[id];
+            
+            document.getElementById('labTitle').innerText = config.title;
+            document.getElementById('labDesc').innerText = config.desc;
+            
+            const top = document.getElementById('layerTop');
+            const bottom = document.getElementById('layerBottom');
+            
+            top.innerText = config.topText;
+            top.style.background = config.topColor;
+            bottom.innerText = config.bottomText;
+            bottom.style.background = config.bottomColor;
+            
+            document.getElementById('lab-feedback').style.display = 'none';
+        }
+
+        function checkLabType(answer) {
+            const f = document.getElementById('lab-feedback');
+            if(answer === expConfig[currentExp].type) {
+                f.className = "feedback success";
+                if(!labTypeAnswered[currentExp]) {
+                    f.innerText = "⭐ ¡Muy bien pensado! Es de tipo " + answer + ". ¡Ganaste +1 Estrella! ⭐";
+                    addStars(1);
+                    labTypeAnswered[currentExp] = true;
+                } else {
+                    f.innerText = "⭐ Correcto, es de tipo " + answer + ". ¡Ya habías obtenido esta estrella!";
+                }
+            } else {
+                f.className = "feedback error";
+                f.innerText = "❌ No del todo. Piensa si puedes ver las partes separadas a simple vista en esta experiencia.";
+            }
+        }
+
+        function checkLabFases(answer) {
+            const f = document.getElementById('lab-feedback');
+            const correctFases = expConfig[currentExp].fases;
+            
+            if((answer === 1 && correctFases === 1) || (answer === 2 && correctFases === 2) || (answer === 3 && correctFases >= 3)) {
+                f.className = "feedback success";
+                if(!labFasesAnswered[currentExp]) {
+                    f.innerText = "🎉 ¡Fascinante! Identificaste el número de fases de la mezcla. ¡Ganaste +1 Estrella! ⭐";
+                    addStars(1);
+                    labFasesAnswered[currentExp] = true;
+                } else {
+                    f.innerText = "🎉 ¡Fascinante! ¡Ya habías resuelto las fases de esta experiencia!";
+                }
+            } else {
+                f.className = "feedback error";
+                f.innerText = "❌ Recuenta con cuidado las capas o componentes visibles en el frasco.";
+            }
+        }
+
+        function evalQuiz(qNum, isCorrect, btn) {
+            const card = btn.parentElement;
+            const f = card.querySelector('.feedback');
+            
+            card.querySelectorAll('.quiz-option').forEach(b => {
+                b.style.opacity = '0.5';
+                b.disabled = true;
+            });
+            
+            if(isCorrect) {
+                btn.style.background = "#2ecc71";
+                btn.style.color = "white";
+                btn.style.opacity = "1";
+                f.className = "feedback success";
+                
+                if(!answeredQuestions[qNum]) {
+                    f.innerText = "🎉 ¡Impresionante! Respuesta correcta. ¡Ganaste +2 Estrellas! ⭐⭐";
+                    addStars(2);
+                    answeredQuestions[qNum] = true;
+                }
+            } else {
+                btn.style.background = "#e74c3c";
+                btn.style.color = "white";
+                btn.style.opacity = "1";
+                f.className = "feedback error";
+                f.innerText = "❌ Respuesta incorrecta. ¡Relee las guías y vuelve a intentarlo en las próximas misiones!";
+            }
+        }
+    </script>
+</body>
+</html>
